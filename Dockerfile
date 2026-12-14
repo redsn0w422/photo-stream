@@ -1,18 +1,13 @@
 FROM ruby:3.4
 
-ENV VIPSVER 8.9.1
-RUN apt update && apt -y upgrade &&\
-    apt install -y build-essential
-
-RUN wget -O ./vips-$VIPSVER.tar.gz https://github.com/libvips/libvips/releases/download/v$VIPSVER/vips-$VIPSVER.tar.gz
-
-RUN tar -xvzf ./vips-$VIPSVER.tar.gz && cd vips-$VIPSVER && ./configure && make && make install
+RUN apt-get update && apt-get install -y --no-install-recommends libvips-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY ./ /photo-stream 
 
 WORKDIR /photo-stream
 
-RUN ruby -v && gem install bundler jekyll && bundle install
+RUN ruby -v && bundle install
 
 EXPOSE 4000
 
