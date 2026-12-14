@@ -3,7 +3,7 @@ require "uri"
 module Jekyll
   module URIEscape
     def uri_escape(text)
-      URI.escape(text) if !text.nil?
+      URI::RFC2396_PARSER.escape(text) if !text.nil?
     end
   end
 end
