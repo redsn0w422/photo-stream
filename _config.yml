@@ -75,3 +75,7 @@ image_processing:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# jekyll-tidy's HTML beautifier can't parse the Atom feed.
+jekyll_tidy:
+  exclude: ["feed.xml"]
