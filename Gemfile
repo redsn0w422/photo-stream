@@ -15,6 +15,7 @@ gem "jekyll", "~> 4.0.0"
 group :jekyll_plugins do
   gem "exifr"
   gem "jekyll_image_processing", git: "https://github.com/benubois/jekyll_image_processing"
+  gem "ruby-vips"
   gem "jekyll-tidy"
   gem "jekyll-exif-data", "~> 0.0"
 end
