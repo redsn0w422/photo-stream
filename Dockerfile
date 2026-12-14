@@ -1,4 +1,4 @@
-FROM ruby:latest
+FROM ruby:3.4
 
 ENV VIPSVER 8.9.1
 RUN apt update && apt -y upgrade &&\
